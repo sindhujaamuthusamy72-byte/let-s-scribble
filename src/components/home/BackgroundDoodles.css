@@ -1,0 +1,139 @@
+.background-doodles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.doodle-item {
+  position: absolute;
+  height: auto;
+}
+
+.doodle-item--taupe {
+  color: #B69A7D;
+}
+
+.doodle-item--rose {
+  color: #C3948E;
+}
+
+.doodle-item--olive {
+  color: #8D9B76;
+}
+
+/* Asymmetric background placements concentrated around upper-middle & right-edge areas */
+.doodle-item--plane {
+  top: 4.5%;
+  left: 50%;
+  width: clamp(90px, 8.2vw, 122px);
+  opacity: 0.62;
+}
+
+.doodle-item--sparkles {
+  top: 14%;
+  left: 41%;
+  width: clamp(32px, 3vw, 44px);
+  opacity: 0.58;
+}
+
+.doodle-item--bow {
+  top: 11.5%;
+  right: 6%;
+  width: clamp(36px, 3.4vw, 50px);
+  opacity: 0.6;
+}
+
+.doodle-item--swirl {
+  top: 23%;
+  right: 9.5%;
+  width: clamp(48px, 4.4vw, 66px);
+  opacity: 0.54;
+}
+
+.doodle-item--wildflower {
+  top: 44%;
+  right: 5.5%;
+  width: clamp(38px, 3.5vw, 52px);
+  opacity: 0.6;
+}
+
+.doodle-item--heart {
+  top: 48%;
+  left: 4.2%;
+  width: clamp(20px, 1.8vw, 26px);
+  opacity: 0.58;
+}
+
+/* Subtle slow floating cycles on selected doodles */
+@keyframes doodle-float-slow {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2px, -5px, 0) rotate(1.4deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes doodle-float-gentle {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-2px, 5px, 0) rotate(-1.3deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.doodle-item--float-a {
+  animation: doodle-float-slow 13s ease-in-out infinite;
+}
+
+.doodle-item--float-b {
+  animation: doodle-float-gentle 15s ease-in-out infinite;
+}
+
+.doodle-item--float-c {
+  animation: doodle-float-slow 17s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-item--float-a,
+  .doodle-item--float-b,
+  .doodle-item--float-c {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .doodle-item--plane {
+    top: 4%;
+    left: auto;
+    right: 8%;
+    width: 74px;
+  }
+
+  .doodle-item--bow {
+    top: 15%;
+    right: 6%;
+    width: 34px;
+  }
+
+  .doodle-item--heart {
+    top: 29%;
+    left: 6%;
+    width: 20px;
+  }
+
+  .doodle-item--sparkles,
+  .doodle-item--wildflower,
+  .doodle-item--swirl {
+    display: none;
+  }
+}

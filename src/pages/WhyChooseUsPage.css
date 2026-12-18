@@ -1,0 +1,882 @@
+.wcu-page {
+  background-color: #F3E8D8;
+  color: #49392D;
+}
+
+/* ==========================================================================
+   Section 1: Birthday Privileges
+   ========================================================================== */
+.wcu-birthday {
+  position: relative;
+  min-height: clamp(470px, 41vw, 590px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #F3E8D8;
+}
+
+.wcu-birthday__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #F3E8D8;
+}
+
+.wcu-birthday__image {
+  width: min(86%, 1240px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 28%;
+  display: block;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 14%, #000 30%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 14%, #000 30%);
+}
+
+.wcu-birthday__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #F3E8D8 0%,
+    rgba(243, 232, 216, 0.88) 21%,
+    rgba(243, 232, 216, 0.36) 33%,
+    rgba(243, 232, 216, 0) 44%
+  );
+  pointer-events: none;
+}
+
+.wcu-birthday__container {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(2.8rem, 5.5vw, 4.4rem) clamp(4.4rem, 7vw, 6rem);
+}
+
+.wcu-birthday__copy {
+  max-width: 455px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.wcu-birthday__bow,
+.wcu-kits__bow {
+  color: #8C6D4F;
+  margin-bottom: 0.45rem;
+}
+
+.wcu-birthday__heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.65rem, 4.8vw, 3.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: #49392D;
+}
+
+.wcu-birthday__wave {
+  margin-top: 0.55rem;
+  color: #8C6D4F;
+}
+
+.wcu-birthday__eyebrow {
+  margin: 0.75rem 0 1.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  color: #5C493A;
+}
+
+.wcu-birthday__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(73, 57, 45, 0.22);
+  background-color: var(--color-brown-cta);
+  color: var(--color-ivory);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  transition:
+    background-color 250ms var(--ease-editorial),
+    transform 250ms var(--ease-editorial),
+    box-shadow 250ms var(--ease-editorial);
+}
+
+.wcu-birthday__cta .cta-arrow {
+  transition: transform 250ms var(--ease-editorial);
+}
+
+.wcu-birthday__cta:hover {
+  background-color: var(--color-brown-cta-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cta-hover);
+}
+
+.wcu-birthday__cta:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+.wcu-birthday__arch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  width: 100%;
+  height: clamp(50px, 5vw, 72px);
+  z-index: 3;
+  pointer-events: none;
+  display: block;
+}
+
+/* ==========================================================================
+   Birthday Privilege Modal
+   ========================================================================== */
+.wcu-bday-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: rgba(53, 41, 32, 0.42);
+}
+
+.wcu-bday-modal {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 2.1rem 1.85rem 1.85rem;
+  background-color: var(--color-bg-primary);
+  border: 1px solid rgba(140, 109, 79, 0.36);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card-hover);
+  text-align: center;
+  color: var(--color-espresso);
+}
+
+.wcu-bday-modal__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(73, 57, 45, 0.16);
+  border-radius: 9999px;
+  background-color: #F3E8D8;
+  color: #49392D;
+  cursor: pointer;
+}
+
+.wcu-bday-modal__close:hover {
+  background-color: #EBD2AE;
+}
+
+.wcu-bday-modal__bow {
+  color: #8C6D4F;
+  margin-bottom: 0.35rem;
+}
+
+.wcu-bday-modal__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.75rem;
+  line-height: 1.12;
+  color: #49392D;
+}
+
+.wcu-bday-modal__text {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(73, 57, 45, 0.88);
+}
+
+.wcu-bday-modal__gift {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: rgba(235, 210, 174, 0.32);
+  border: 1px solid rgba(101, 115, 78, 0.32);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-olive);
+}
+
+.wcu-bday-modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.wcu-bday-modal__primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1.65rem;
+  border-radius: 9999px;
+  border: 0;
+  background-color: var(--color-brown-cta);
+  color: var(--color-ivory);
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 250ms var(--ease-editorial),
+    transform 250ms var(--ease-editorial),
+    box-shadow 250ms var(--ease-editorial);
+}
+
+.wcu-bday-modal__primary:hover {
+  background-color: var(--color-brown-cta-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cta-hover);
+}
+
+.wcu-bday-modal__secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.66rem 1.2rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(73, 57, 45, 0.24);
+  background-color: transparent;
+  color: #49392D;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wcu-bday-modal__secondary:hover {
+  background-color: rgba(235, 210, 174, 0.45);
+}
+
+/* ==========================================================================
+   Section 2: Curated Stationery Kits
+   ========================================================================== */
+.wcu-kits {
+  padding: clamp(2.6rem, 5vw, 3.8rem) 0 clamp(3.6rem, 6vw, 5.2rem);
+  background-color: #F3E8D8;
+  scroll-margin-top: var(--header-height);
+}
+
+.wcu-kits__container {
+  max-width: 1220px;
+}
+
+.wcu-kits__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.wcu-kits__heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.05rem, 4vw, 3.05rem);
+  line-height: 1.08;
+  color: #49392D;
+}
+
+.wcu-kits__sub {
+  margin: 0.85rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: #5C493A;
+}
+
+.wcu-kits__rule {
+  display: inline-block;
+  width: clamp(28px, 6vw, 68px);
+  height: 1px;
+  background-color: rgba(140, 109, 79, 0.42);
+}
+
+.wcu-kits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.85rem);
+  align-items: start;
+}
+
+.wcu-kit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.25rem 0.25rem 1rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition:
+    transform 250ms var(--ease-editorial),
+    box-shadow 250ms var(--ease-editorial),
+    border-color 250ms var(--ease-editorial);
+}
+
+.wcu-kit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.wcu-kit-card.is-selected {
+  border-color: rgba(140, 109, 79, 0.38);
+  background-color: rgba(235, 210, 174, 0.22);
+  box-shadow: var(--shadow-card);
+}
+
+.wcu-kit-card__media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 736;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wcu-kit-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-mask-image:
+    radial-gradient(ellipse 64% 64% at 50% 50%, #000 76%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 64% 64% at 50% 50%, #000 76%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-composite: intersect;
+  transition: transform 250ms var(--ease-editorial);
+}
+
+.wcu-kit-card:hover .wcu-kit-card__image {
+  transform: scale(1.03);
+}
+
+.wcu-kit-card__ribbon-title {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.24rem 1.35rem;
+  background: linear-gradient(
+    90deg,
+    rgba(235, 210, 174, 0) 0%,
+    rgba(235, 210, 174, 0.56) 16%,
+    rgba(235, 210, 174, 0.56) 84%,
+    rgba(235, 210, 174, 0) 100%
+  );
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  color: #49392D;
+}
+
+.wcu-kit-card__meta {
+  margin-top: 0.38rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5C493A;
+}
+
+.wcu-kit-card__action-hint {
+  margin-top: 0.42rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #65734E;
+}
+
+/* ==========================================================================
+   Inline Kit Customiser
+   ========================================================================== */
+.wcu-customiser {
+  margin-top: clamp(1.8rem, 3.5vw, 2.5rem);
+  padding: clamp(1.25rem, 2.6vw, 1.85rem);
+  background-color: var(--color-bg-primary);
+  border: 1px solid rgba(73, 57, 45, 0.2);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.wcu-customiser__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(73, 57, 45, 0.14);
+}
+
+.wcu-customiser__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.wcu-customiser__thumb {
+  width: 64px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 10px;
+  background-color: var(--color-bg-primary);
+  border: 1px solid rgba(73, 57, 45, 0.12);
+}
+
+.wcu-customiser__eyebrow {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #65734E;
+}
+
+.wcu-customiser__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.55rem;
+  color: #49392D;
+}
+
+.wcu-customiser__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.wcu-customiser__reset-btn,
+.wcu-customiser__close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.44rem 0.85rem;
+  border: 1px solid rgba(73, 57, 45, 0.24);
+  border-radius: 9999px;
+  background-color: #F3E8D8;
+  color: #49392D;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wcu-customiser__close-btn {
+  padding: 0.44rem;
+}
+
+.wcu-customiser__reset-btn:hover,
+.wcu-customiser__close-btn:hover {
+  background-color: #EBD2AE;
+}
+
+.wcu-customiser__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.wcu-customiser__row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.35fr) minmax(200px, 1.3fr) auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(73, 57, 45, 0.1);
+}
+
+.wcu-customiser__product {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.wcu-customiser__item-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background-color: var(--color-bg-primary);
+  border: 1px solid rgba(73, 57, 45, 0.12);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.wcu-customiser__item-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wcu-customiser__item-name {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: #49392D;
+}
+
+.wcu-customiser__item-price {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: rgba(73, 57, 45, 0.72);
+}
+
+.wcu-customiser__sr-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.wcu-customiser__select {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  background-color: rgba(235, 210, 174, 0.22);
+  border: 1px solid rgba(73, 57, 45, 0.24);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--color-espresso);
+}
+
+.wcu-customiser__qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(73, 57, 45, 0.24);
+  border-radius: 9999px;
+  background-color: var(--color-bg-primary);
+}
+
+.wcu-customiser__qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: #49392D;
+  cursor: pointer;
+}
+
+.wcu-customiser__qty-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.wcu-customiser__qty-value {
+  min-width: 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.wcu-customiser__row-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  min-width: 90px;
+}
+
+.wcu-customiser__line-total {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #49392D;
+}
+
+.wcu-customiser__remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  border: 0;
+  background: transparent;
+  color: rgba(73, 57, 45, 0.65);
+  cursor: pointer;
+}
+
+.wcu-customiser__remove-btn:hover:not(:disabled) {
+  color: #933D36;
+}
+
+.wcu-customiser__remove-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.wcu-customiser__add-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(73, 57, 45, 0.14);
+}
+
+.wcu-customiser__extra-label {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #5C493A;
+}
+
+.wcu-customiser__extra-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  max-width: 460px;
+}
+
+.wcu-customiser__add-item-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.52rem 0.95rem;
+  border: 1px solid rgba(73, 57, 45, 0.28);
+  border-radius: 9999px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wcu-customiser__add-item-btn:hover {
+  background-color: #DFC094;
+}
+
+.wcu-customiser__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.15rem;
+}
+
+.wcu-customiser__summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.wcu-customiser__total-label {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: #5C493A;
+}
+
+.wcu-customiser__total-value {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #49392D;
+}
+
+.wcu-customiser__match-note {
+  padding: 0.16rem 0.55rem;
+  border-radius: 9999px;
+  background-color: rgba(101, 115, 78, 0.14);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #65734E;
+}
+
+.wcu-customiser__cta-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.wcu-customiser__bag-link {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #65734E;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wcu-customiser__add-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.65rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--color-brown-cta);
+  color: var(--color-ivory);
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  transition:
+    background-color 250ms var(--ease-editorial),
+    transform 250ms var(--ease-editorial),
+    box-shadow 250ms var(--ease-editorial);
+}
+
+.wcu-customiser__add-cart-btn:hover {
+  background-color: var(--color-brown-cta-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cta-hover);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 900px) {
+  .wcu-birthday {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wcu-birthday__backdrop {
+    position: relative;
+    height: 280px;
+    order: 2;
+    justify-content: center;
+  }
+
+  .wcu-birthday__image {
+    width: 100%;
+    object-position: 60% 35%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .wcu-birthday__veil {
+    background: linear-gradient(
+      180deg,
+      #F3E8D8 0%,
+      rgba(243, 232, 216, 0.28) 22%,
+      rgba(243, 232, 216, 0) 52%
+    );
+  }
+
+  .wcu-birthday__container {
+    order: 1;
+    padding-block: 2.2rem 1.4rem;
+  }
+
+  .wcu-birthday__copy {
+    max-width: none;
+  }
+
+  .wcu-birthday__arch {
+    height: 44px;
+  }
+
+  .wcu-kits__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .wcu-customiser__row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .wcu-customiser__swap {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .wcu-kits__grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin-inline: auto;
+    gap: 1.5rem;
+  }
+
+  .wcu-kits__rule {
+    display: none;
+  }
+
+  .wcu-customiser__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wcu-customiser__row {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .wcu-customiser__row-right {
+    justify-content: space-between;
+  }
+
+  .wcu-customiser__extra-controls {
+    width: 100%;
+    max-width: none;
+  }
+}

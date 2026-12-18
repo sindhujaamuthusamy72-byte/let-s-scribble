@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Let's Scribble — About Us (Static Founder's Letter in Open Journal)
+   ========================================================================== */
+
+.about-journal-page {
+  width: 100%;
+  background-color: #E7D2BC;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Desktop & Tablet Two-Page Photographic Spread */
+.journal-spread-wrapper {
+  width: 100%;
+  background-color: #E4CEB7;
+  display: flex;
+  justify-content: center;
+}
+
+.journal-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2634 / 1458;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.journal-canvas__bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Two-page text container aligned precisely to the photographed open journal */
+.journal-pages-overlay {
+  position: absolute;
+  left: 43.7%;
+  top: 53.5%;
+  width: 53.8%;
+  height: 69.5%;
+  transform: translate(-50%, -50%) rotate(-18.2deg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4.8%;
+  align-items: start;
+  padding: 2.3% 2.1% 2.2% 2.3%;
+}
+
+.journal-page {
+  display: flex;
+  flex-direction: column;
+  color: #49392D;
+}
+
+.journal-page--left {
+  padding-right: 1.5%;
+}
+
+.journal-page--right {
+  padding-left: 1.5%;
+  padding-top: 2.8%;
+}
+
+.journal-letter__heading {
+  margin: 0 0 1.25cqw;
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 1.72cqw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #49392D;
+}
+
+.journal-letter__salutation {
+  margin: 0 0 1.05cqw;
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.45rem, 2.25cqw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #49392D;
+}
+
+.journal-letter__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
+}
+
+.journal-letter__body p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.88rem, 1.11cqw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.48;
+  color: #49392D;
+}
+
+.journal-letter__signoff {
+  margin-top: 1.35cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.journal-letter__closing {
+  margin: 0;
+  font-family: var(--font-cursive);
+  font-size: clamp(1.12rem, 1.58cqw, 1.52rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #49392D;
+}
+
+.journal-letter__signature {
+  margin: 0.35cqw 0 0.15cqw;
+  font-family: var(--font-calligraphy);
+  font-size: clamp(2rem, 3.15cqw, 2.95rem);
+  font-weight: 400;
+  line-height: 0.95;
+  color: #65734E;
+}
+
+.journal-letter__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.75rem, 0.92cqw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #49392D;
+}
+
+/* ==========================================================================
+   Mobile & Narrow Tablet Stacked Journal Layout (<= 860px)
+   ========================================================================== */
+
+.journal-mobile-stack {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .journal-spread-wrapper {
+    display: none;
+  }
+
+  .journal-mobile-stack {
+    display: block;
+    width: 100%;
+    background-color: var(--color-bg-primary);
+    padding: 0 0 var(--space-10);
+  }
+
+  .journal-mobile-banner {
+    width: 100%;
+    height: clamp(180px, 36vw, 260px);
+    overflow: hidden;
+    border-bottom: 1px solid rgba(73, 57, 45, 0.16);
+  }
+
+  .journal-mobile-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 38%;
+  }
+
+  .journal-mobile-sheets {
+    width: min(92%, 560px);
+    margin: -1.5rem auto 0;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .journal-mobile-sheet {
+    position: relative;
+    padding: clamp(1.5rem, 5vw, 2.25rem);
+    background: linear-gradient(155deg, #D5C2AC 0%, #CBB69E 100%);
+    border: 1px solid rgba(73, 57, 45, 0.18);
+    border-radius: var(--radius-card);
+    box-shadow: 0 12px 26px -18px rgba(73, 57, 45, 0.35);
+    color: #49392D;
+  }
+
+  .journal-mobile-sheet .journal-letter__heading {
+    font-size: clamp(1.48rem, 5vw, 1.85rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .journal-mobile-sheet .journal-letter__salutation {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+    margin-bottom: 0.85rem;
+  }
+
+  .journal-mobile-sheet .journal-letter__body {
+    gap: 0.9rem;
+  }
+
+  .journal-mobile-sheet .journal-letter__body p {
+    font-size: 1.085rem;
+    font-weight: 600;
+    line-height: 1.58;
+  }
+
+  .journal-mobile-sheet .journal-letter__signoff {
+    margin-top: 1.35rem;
+  }
+
+  .journal-mobile-sheet .journal-letter__closing {
+    font-size: 1.65rem;
+  }
+
+  .journal-mobile-sheet .journal-letter__signature {
+    font-size: 3rem;
+    margin: 0.35rem 0 0.2rem;
+  }
+
+  .journal-mobile-sheet .journal-letter__title {
+    font-size: 0.95rem;
+  }
+}

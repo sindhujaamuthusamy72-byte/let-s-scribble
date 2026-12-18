@@ -1,0 +1,38 @@
+.product-layer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.product-layer__image {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  /* Directional morning sunlight cast slightly down-left onto the cream tread */
+  filter: drop-shadow(-8px 12px 14px rgba(108, 76, 44, 0.22));
+  user-select: none;
+  pointer-events: none;
+}
+
+.product-layer__contact-shadow {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  height: 15px;
+  margin-top: -10px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(104, 72, 40, 0.3) 0%,
+    rgba(104, 72, 40, 0.12) 52%,
+    rgba(104, 72, 40, 0) 78%
+  );
+  pointer-events: none;
+}

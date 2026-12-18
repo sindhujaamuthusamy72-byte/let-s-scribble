@@ -1,0 +1,24 @@
+{
+  "name": "lets-scribble",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Let's Scribble — Contemporary editorial stationery e-commerce storefront",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

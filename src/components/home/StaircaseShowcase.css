@@ -1,0 +1,591 @@
+/* ==========================================================================
+   Let's Scribble — Warm Sunlit Cream Plaster 3-Step Staircase
+   ========================================================================== */
+
+.staircase-wrapper {
+  position: relative;
+  background-color: #F2D7B6;
+}
+
+.staircase-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100svh - var(--navbar-height));
+  min-height: 580px;
+  max-height: 920px;
+  overflow: clip;
+  background: linear-gradient(
+    118deg,
+    #EED1B0 0%,
+    #F5DFC4 44%,
+    #F9E8D1 78%,
+    #EFD3B1 100%
+  );
+
+  /* Shared dimensions for all 3 identical architectural steps */
+  --step-w: clamp(480px, 56vw, 810px);
+  --step-tread-h: clamp(26px, 4.1vh, 36px);
+  --step-rise: clamp(64px, 9.8vh, 84px);
+  --step-dx: clamp(40px, 4.6vw, 66px);
+  --step-skew: clamp(24px, 2.8vw, 40px);
+  --floor-h: clamp(48px, 7.2vh, 66px);
+}
+
+/* Golden morning sunlight entering diagonally from upper-right + left wall corner depth */
+.staircase-sunlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(208, 174, 138, 0.42) 0%,
+      rgba(224, 194, 160, 0.16) 11%,
+      rgba(245, 223, 196, 0) 20%
+    ),
+    radial-gradient(
+      ellipse 62% 56% at 64% 26%,
+      rgba(255, 245, 228, 0.62) 0%,
+      rgba(252, 232, 204, 0.28) 46%,
+      rgba(245, 223, 196, 0) 76%
+    ),
+    linear-gradient(
+      230deg,
+      rgba(255, 246, 230, 0.48) 0%,
+      rgba(250, 232, 206, 0.14) 38%,
+      rgba(242, 215, 182, 0) 68%
+    );
+}
+
+/* Elongated diagonal morning sunlight & botanical shadows across upper-right wall */
+.staircase-botanical-shadows {
+  position: absolute;
+  top: -15%;
+  right: -12%;
+  width: 68%;
+  height: 92%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  filter: blur(18px);
+  transform: rotate(-31deg);
+  transform-origin: top right;
+  background:
+    radial-gradient(ellipse 38% 4.5% at 68% 12%, #B68C64 0%, transparent 74%),
+    radial-gradient(ellipse 46% 5.5% at 54% 21%, #B68C64 0%, transparent 74%),
+    radial-gradient(ellipse 34% 4% at 72% 29%, #B68C64 0%, transparent 74%),
+    radial-gradient(ellipse 52% 6% at 48% 38%, #B68C64 0%, transparent 74%),
+    radial-gradient(ellipse 40% 5% at 64% 47%, #B68C64 0%, transparent 74%),
+    radial-gradient(ellipse 48% 5.5% at 52% 56%, #B68C64 0%, transparent 74%),
+    radial-gradient(ellipse 36% 4.5% at 66% 66%, #B68C64 0%, transparent 74%);
+}
+
+/* Tactile fine architectural plaster texture */
+.staircase-plaster-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  opacity: 0.058;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Preserved upper-left spreading green foliage */
+.staircase-foliage {
+  position: absolute;
+  top: -10px;
+  left: -12px;
+  z-index: 3;
+  width: clamp(500px, 64vw, 940px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter:
+    saturate(0.92)
+    sepia(0.08)
+    contrast(1.02)
+    brightness(0.99)
+    drop-shadow(-4px 12px 16px rgba(102, 70, 38, 0.22));
+}
+
+/* Sunlit cream-beige studio floor plane */
+.staircase-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--floor-h);
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    96deg,
+    #D6B693 0%,
+    #E7CAA9 16%,
+    #F3DBC0 52%,
+    #F7E3CA 86%,
+    #EED1B0 100%
+  );
+  border-top: 1px solid rgba(176, 138, 98, 0.34);
+  box-shadow: inset 0 6px 14px -8px rgba(112, 78, 44, 0.28);
+}
+
+/* ==========================================================================
+   Continuous 3-Step Connected Golden-Cream Plaster Staircase
+   ========================================================================== */
+
+.staircase-clip-zone {
+  position: absolute;
+  inset: 0 0 var(--floor-h) 0;
+  z-index: 5;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* Shifted ~108px right proportionally to balance left & right stage margins */
+.staircase-monolith {
+  position: absolute;
+  left: clamp(8%, 17vw, 248px);
+  bottom: 0;
+  width: calc(var(--step-w) + var(--step-skew) + var(--step-dx) * 2);
+  height: calc(var(--step-rise) * 3);
+  will-change: transform;
+}
+
+.stair-step-slice {
+  position: absolute;
+  left: calc(var(--step-dx) * var(--step-index));
+  top: calc(var(--step-rise) * var(--step-index));
+  width: calc(var(--step-w) + var(--step-skew));
+  height: calc(var(--step-rise) * (3 - var(--step-index)) + var(--step-rise) * 2.2);
+  z-index: calc(var(--step-index) + 1);
+  will-change: transform, opacity;
+}
+
+/* Sunlit cream horizontal top surface */
+.stair-step-slice__tread {
+  position: relative;
+  width: 100%;
+  height: var(--step-tread-h);
+  background: linear-gradient(
+    180deg,
+    #F5DEC2 0%,
+    #F8E5CD 58%,
+    #F1D7B8 100%
+  );
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - var(--step-skew)) 0%,
+    100% 100%,
+    var(--step-skew) 100%
+  );
+}
+
+/* Left shaded architectural plaster cheek */
+.stair-step-slice__cheek {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--step-skew);
+  background: linear-gradient(
+    170deg,
+    #DAB997 0%,
+    #CEAA86 58%,
+    #C59F7B 100%
+  );
+  clip-path: polygon(
+    0% 0%,
+    100% var(--step-tread-h),
+    100% 100%,
+    0% 100%
+  );
+}
+
+/* Warm cream-sandstone vertical front riser face */
+.stair-step-slice__front {
+  position: absolute;
+  left: var(--step-skew);
+  right: 0;
+  top: var(--step-tread-h);
+  bottom: 0;
+  border-top-right-radius: 3px;
+  background: linear-gradient(
+    102deg,
+    #E6C6A4 0%,
+    #EDD0B0 48%,
+    #DFBC99 100%
+  );
+  border-top: 1px solid rgba(255, 245, 230, 0.72);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 244, 228, 0.45),
+    inset 0 -8px 14px -10px rgba(118, 84, 50, 0.25),
+    12px 6px 22px -10px rgba(102, 70, 38, 0.28);
+}
+
+/* Product grounded directly on the left portion of its step's horizontal tread (~9% smaller) */
+.stair-step-slice__product {
+  position: absolute;
+  z-index: 5;
+  left: calc(var(--step-skew) + clamp(28px, 3.8vw, 54px));
+  bottom: calc(100% - var(--step-tread-h) * 0.7);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.stair-step-product--notebooks {
+  width: clamp(210px, min(25.5vw, 41vh), 350px);
+}
+
+.stair-step-product--art-supplies {
+  width: clamp(200px, min(24.5vw, 38vh), 332px);
+}
+
+.stair-step-product--desk-essentials {
+  left: calc(var(--step-skew) + clamp(38px, 4.8vw, 72px));
+  width: clamp(185px, min(22.5vw, 34.5vh), 300px);
+}
+
+/* ==========================================================================
+   Right-Side Editorial Quotations & Allura Cursive Links (~9% refined scale)
+   ========================================================================== */
+
+.staircase-copies {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.staircase-copy-slot {
+  position: absolute;
+  left: clamp(50%, 54vw, 56%);
+  right: 4%;
+  bottom: calc(var(--floor-h) + var(--step-rise) * 3 + clamp(1.75rem, 5.2vh, 3.75rem));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.staircase-copy-slot.is-active {
+  pointer-events: auto;
+}
+
+.stair-heading-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: clamp(0.45rem, 0.85vw, 0.72rem);
+}
+
+.stair-heading {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #2F2A25;
+}
+
+.stair-heading__serif {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.6rem + 1.9vw, 3.3rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.stair-heading__script-wrap {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.16em;
+}
+
+.stair-heading__script {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(3.2rem, 2.5rem + 3.4vw, 5.8rem);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: 0.01em;
+  color: #2F2A25;
+  display: inline-block;
+  transform: translateY(0.05em);
+}
+
+/* Cormorant Garamond Medium supporting quotation */
+.stair-quote {
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-size: clamp(0.975rem, 0.88rem + 0.4vw, 1.225rem);
+  font-weight: 500;
+  line-height: 1.48;
+  color: #3E3831;
+  margin-bottom: clamp(0.65rem, 1.25vw, 0.95rem);
+}
+
+/* Allura flowing cursive category link in muted olive green */
+.stair-link-group {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stair-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-cursive);
+  font-size: clamp(1.625rem, 1.4rem + 0.65vw, 2.08rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #556442;
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) var(--ease-editorial),
+    gap var(--duration-fast) var(--ease-editorial);
+}
+
+.stair-link:hover {
+  color: #3D4B2E;
+  gap: 0.8rem;
+}
+
+.stair-link__arrow {
+  color: #3A332C;
+  transform: translateY(1px);
+  flex-shrink: 0;
+}
+
+.stair-link__underline {
+  margin-top: -0.05rem;
+  width: clamp(138px, 13.5vw, 188px);
+  height: auto;
+  color: #65734E;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Final Editorial Reveal (after Step 03)
+   ========================================================================== */
+
+.staircase-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-inline: var(--container-gutter);
+  padding-bottom: clamp(2rem, 6vh, 4rem);
+  pointer-events: none;
+}
+
+.staircase-finale.is-active {
+  pointer-events: auto;
+}
+
+.staircase-finale__heading {
+  margin: 0 0 clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.24;
+  color: #2F2A25;
+  max-width: 22ch;
+}
+
+.staircase-finale__heading .stair-heading__script {
+  margin-left: 0.16em;
+}
+
+.staircase-finale__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.88rem 1.85rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-ivory);
+  background-color: #65734E;
+  border: 1px solid #65734E;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 10px 22px -14px rgba(64, 58, 51, 0.36);
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    gap var(--duration-fast) var(--ease-editorial);
+}
+
+.staircase-finale__cta:hover {
+  background-color: #515D3E;
+  border-color: #515D3E;
+  gap: 0.9rem;
+}
+
+/* ==========================================================================
+   Reduced Motion Accessible Layout
+   ========================================================================== */
+
+.staircase-reduced {
+  position: relative;
+  background-color: #F2D7B6;
+  overflow: clip;
+}
+
+.staircase-reduced__band {
+  position: relative;
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+  border-bottom: 1px solid rgba(176, 144, 108, 0.38);
+}
+
+.staircase-reduced__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.staircase-reduced__media {
+  grid-column: 1 / 7;
+  max-width: 360px;
+  justify-self: center;
+}
+
+.staircase-reduced__copy {
+  grid-column: 7 / 13;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.staircase-reduced__finale {
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Tablet & Mobile Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .staircase-stage {
+    --step-w: clamp(410px, 64vw, 660px);
+    --step-tread-h: 22px;
+    --step-rise: clamp(50px, 7.6vh, 64px);
+    --step-dx: clamp(26px, 3.4vw, 40px);
+    --step-skew: clamp(16px, 2vw, 24px);
+  }
+
+  .staircase-monolith {
+    left: 10%;
+  }
+
+  .staircase-copy-slot {
+    left: 51%;
+    bottom: calc(var(--floor-h) + var(--step-rise) * 3 + clamp(1.25rem, 4vh, 2.5rem));
+  }
+}
+
+@media (max-width: 767px) {
+  .staircase-stage {
+    min-height: 580px;
+    --step-w: min(74vw, 290px);
+    --step-tread-h: 18px;
+    --step-rise: 34px;
+    --step-dx: 18px;
+    --step-skew: 14px;
+    --floor-h: 0px;
+  }
+
+  .staircase-floor {
+    display: none;
+  }
+
+  .staircase-foliage {
+    top: -6px;
+    left: -8px;
+    width: clamp(290px, 86vw, 430px);
+  }
+
+  .staircase-clip-zone {
+    bottom: 0;
+  }
+
+  .staircase-monolith {
+    left: 50%;
+    margin-left: calc((var(--step-w) + var(--step-skew) + var(--step-dx) * 2) * -0.5);
+    bottom: auto;
+    top: 44%;
+  }
+
+  .stair-step-slice {
+    height: calc(var(--step-rise) * (3 - var(--step-index)));
+  }
+
+  .stair-step-slice__product {
+    left: var(--step-skew);
+    right: 0;
+    margin-inline: auto;
+    bottom: calc(100% - var(--step-tread-h) * 0.65);
+  }
+
+  .stair-step-product--notebooks {
+    width: min(44vw, 185px);
+  }
+
+  .stair-step-product--art-supplies {
+    width: min(43vw, 180px);
+  }
+
+  .stair-step-product--desk-essentials {
+    width: min(38vw, 162px);
+  }
+
+  .staircase-copy-slot {
+    left: 8%;
+    right: 8%;
+    bottom: clamp(1.35rem, 5.5vh, 2.5rem);
+    align-items: center;
+    text-align: center;
+  }
+
+  .stair-heading__serif {
+    font-size: clamp(1.7rem, 6.2vw, 2.15rem);
+  }
+
+  .stair-heading__script {
+    font-size: clamp(2.6rem, 9.5vw, 3.4rem);
+  }
+
+  .stair-quote {
+    margin-bottom: 0.65rem;
+  }
+
+  .stair-link-group {
+    align-items: center;
+  }
+
+  .stair-link {
+    font-size: clamp(1.4rem, 5.5vw, 1.75rem);
+  }
+
+  .staircase-reduced__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .staircase-reduced__media,
+  .staircase-reduced__copy {
+    grid-column: 1 / -1;
+  }
+
+  .staircase-reduced__media {
+    max-width: 270px;
+  }
+}
