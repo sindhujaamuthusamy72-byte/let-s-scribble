@@ -16,7 +16,7 @@
 }
 
 .site-header .wordmark {
-  color: #3A332C;
+  color: var(--color-cocoa);
 }
 
 .site-header .wordmark--sm .wordmark__text {
@@ -59,7 +59,7 @@
   font-size: clamp(1.0625rem, 0.98rem + 0.25vw, 1.2rem);
   font-weight: 500;
   letter-spacing: 0.015em;
-  color: #403A33;
+  color: var(--color-cocoa);
   text-decoration: none;
   white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-editorial);
@@ -106,7 +106,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  color: #403A33;
+  color: var(--color-cocoa);
   text-decoration: none;
   transition:
     color var(--duration-fast) var(--ease-editorial),
@@ -148,7 +148,7 @@
 /* Inline Search Panel */
 .site-search-panel {
   border-top: 1px solid rgba(64, 58, 51, 0.14);
-  background-color: #F0DCC0;
+  background-color: var(--color-parchment);
   padding-block: var(--space-4);
 }
 
@@ -196,7 +196,7 @@
 /* Mobile Menu Drawer */
 .site-mobile-menu {
   border-top: 1px solid rgba(64, 58, 51, 0.14);
-  background-color: #F0DCC0;
+  background-color: var(--color-parchment);
   padding-block: var(--space-5) var(--space-6);
 }
 

@@ -59,7 +59,7 @@
   font-family: var(--font-serif);
   font-size: 1.22rem;
   font-weight: 600;
-  color: #49392D;
+  color: var(--color-text-primary);
 }
 
 .cart-item__title a {

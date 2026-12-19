@@ -39,7 +39,7 @@ function DaintyBow({ className = '' }) {
         strokeWidth="1.15"
         strokeLinecap="round"
       />
-      <circle cx="46" cy="15.5" r="2.2" fill="#F3E8D8" stroke="currentColor" strokeWidth="1.15" />
+      <circle cx="46" cy="15.5" r="2.2" fill="var(--color-bg-primary)" stroke="currentColor" strokeWidth="1.15" />
     </svg>
   );
 }
@@ -409,7 +409,7 @@ export function WhyChooseUsPage() {
         >
           <path
             d="M0,44 C240,4 500,6 750,44 C990,80 1230,78 1440,50 L1440,86 L0,86 Z"
-            fill="#F3E8D8"
+            fill="var(--color-bg-primary)"
           />
         </svg>
       </section>

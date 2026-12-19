@@ -5,43 +5,50 @@
 
 :root {
   /* Brand Palette */
+  --color-greige: #EDE6DD;
+  --color-parchment: #E2D6C9;
+  --color-cocoa: #4B2F24;
+  --color-cocoa-hover: #38221A;
+  --color-dusty-rose: #C9A3A3;
+  --color-pale-sage: #B7C1B1;
+
   --color-beige: #F3E8D8;
-  --color-champagne: #EBD2AE;
+  --color-champagne: var(--color-parchment);
   --color-ivory: #FAF7F0;
-  --color-blush: #EAD4CF;
-  --color-sage: #DCE5D5;
+  --color-blush: var(--color-dusty-rose);
+  --color-sage: var(--color-pale-sage);
   --color-powder-blue: #D9E4EF;
   --color-lavender: #E4DCEC;
-  --color-taupe: #D8C8B8;
-  --color-butter-cream: #F1E5C8;
-  --color-espresso: #49392D;
-  --color-espresso-soft: #5C493A;
-  --color-brown-cta: #7D5B3B;
-  --color-brown-cta-hover: #66492E;
-  --color-olive: #65734E;
-  --color-charcoal: #353D42;
-  --color-sage-deep: #48574F;
+  --color-taupe: var(--color-parchment);
+  --color-butter-cream: #EAE0D2;
+  --color-espresso: var(--color-cocoa);
+  --color-espresso-soft: rgba(75, 47, 36, 0.78);
+  --color-brown-cta: var(--color-cocoa);
+  --color-brown-cta-hover: var(--color-cocoa-hover);
+  --color-olive: #6B7863;
+  --color-charcoal: var(--color-cocoa);
+  --color-sage-deep: #5D6A56;
 
-  /* Semantic Surface & Ink Tokens (Two dominant surface colours: Warm Beige + Champagne) */
+  /* Semantic Surface & Ink Tokens (Warm Creamy Beige + Deep Cocoa + Parchment) */
   --color-bg-primary: var(--color-beige);
-  --color-bg-paper: var(--color-beige);
-  --color-surface-accent: var(--color-champagne);
-  --color-bg-blush: var(--color-blush);
-  --color-bg-sage: var(--color-sage);
+  --color-bg-paper: var(--color-parchment);
+  --color-surface-accent: var(--color-parchment);
+  --color-bg-blush: var(--color-dusty-rose);
+  --color-bg-sage: var(--color-pale-sage);
   --color-bg-powder-blue: var(--color-powder-blue);
   --color-bg-lavender: var(--color-lavender);
-  --color-bg-taupe: var(--color-taupe);
+  --color-bg-taupe: var(--color-parchment);
 
-  --color-text-primary: var(--color-espresso);
-  --color-text-muted: rgba(73, 57, 45, 0.74);
+  --color-text-primary: var(--color-cocoa);
+  --color-text-muted: rgba(75, 47, 36, 0.72);
   --color-text-inverse: var(--color-ivory);
 
-  --color-accent: var(--color-brown-cta);
-  --color-accent-hover: var(--color-brown-cta-hover);
+  --color-accent: var(--color-cocoa);
+  --color-accent-hover: var(--color-cocoa-hover);
 
-  --color-border: rgba(73, 57, 45, 0.2);
-  --color-border-subtle: rgba(73, 57, 45, 0.14);
-  --color-focus-ring: var(--color-olive);
+  --color-border: rgba(75, 47, 36, 0.2);
+  --color-border-subtle: rgba(75, 47, 36, 0.14);
+  --color-focus-ring: var(--color-cocoa);
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;

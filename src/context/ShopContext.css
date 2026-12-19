@@ -8,7 +8,7 @@
   gap: 0.75rem;
   max-width: min(360px, calc(100vw - 2.5rem));
   padding: 0.72rem 1rem;
-  background-color: #49392D;
+  background-color: var(--color-text-primary);
   color: #FAF7F0;
   border: 1px solid rgba(235, 210, 174, 0.35);
   border-radius: var(--radius-panel);
@@ -20,7 +20,7 @@
 .shop-toast__close {
   background: transparent;
   border: 0;
-  color: #EBD2AE;
+  color: var(--color-surface-accent);
   font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;

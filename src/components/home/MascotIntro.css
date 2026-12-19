@@ -1,0 +1,195 @@
+.mascot-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-greige);
+  background-image:
+    radial-gradient(ellipse 68% 60% at 50% 45%, rgba(250, 247, 240, 0.45) 0%, rgba(237, 230, 221, 0) 70%);
+}
+
+.mascot-intro__skip {
+  position: absolute;
+  top: clamp(1.1rem, 3vw, 2rem);
+  right: clamp(1.25rem, 3.5vw, 2.5rem);
+  z-index: 20;
+  padding: 0.46rem 1.05rem;
+  background-color: rgba(226, 214, 201, 0.85);
+  border: 1px solid rgba(75, 47, 36, 0.24);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-cocoa);
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.mascot-intro__skip:hover {
+  background-color: var(--color-parchment);
+  transform: translateY(-1px);
+}
+
+.mascot-intro__svg-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mascot-intro__center {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.mascot-intro__prompt {
+  position: absolute;
+  top: clamp(11%, 15vh, 19%);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-cursive);
+  font-size: clamp(2.25rem, 4.4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--color-cocoa);
+}
+
+.mascot-intro__spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -13px 0 0 -13px;
+}
+
+.mascot-intro__character {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: auto;
+  max-height: 30svh;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mascot-intro__character--scribby {
+  height: clamp(138px, 24svh, 210px);
+  margin: clamp(-105px, -12svh, -69px) 0 0 clamp(-53px, -6svh, -35px);
+}
+
+.mascot-intro__character--doodle {
+  height: clamp(144px, 25svh, 218px);
+  margin: clamp(-109px, -12.5svh, -72px) 0 0 clamp(-55px, -6.2svh, -36px);
+}
+
+/* Scene 3 Morph Slots */
+.mascot-intro__morph-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.mascot-intro__morph-slot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mascot-intro__morph-slot--notebook {
+  top: 31%;
+  left: 50%;
+  width: clamp(92px, 10vw, 146px);
+  height: clamp(106px, 11.5vw, 168px);
+  transform: translate(calc(-50% - 140px), -50%);
+}
+
+.mascot-intro__morph-slot--pen {
+  top: 31%;
+  left: 50%;
+  width: clamp(86px, 9.5vw, 134px);
+  height: clamp(118px, 13vw, 182px);
+  transform: translate(calc(-50% + 145px), -50%);
+}
+
+.mascot-intro__morph-slot--sticky {
+  top: 56%;
+  left: 50%;
+  width: clamp(76px, 8vw, 115px);
+  height: clamp(76px, 8vw, 115px);
+  transform: translate(calc(-50% + 130px), -50%);
+}
+
+.mascot-intro__morph-slot--washi {
+  top: 56%;
+  left: 50%;
+  width: clamp(78px, 8.2vw, 118px);
+  height: clamp(62px, 6.6vw, 94px);
+  transform: translate(calc(-50% - 130px), -50%);
+}
+
+.mascot-intro__outline-svg,
+.mascot-intro__preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .mascot-intro__prompt {
+    top: clamp(13%, 16vh, 21%);
+  }
+
+  .mascot-intro__morph-slot--notebook {
+    top: 30%;
+    transform: translate(calc(-50% - 76px), -50%);
+  }
+
+  .mascot-intro__morph-slot--pen {
+    top: 30%;
+    transform: translate(calc(-50% + 78px), -50%);
+  }
+
+  .mascot-intro__morph-slot--sticky {
+    top: 57%;
+    transform: translate(calc(-50% + 72px), -50%);
+  }
+
+  .mascot-intro__morph-slot--washi {
+    top: 57%;
+    transform: translate(calc(-50% - 72px), -50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .mascot-intro__prompt {
+    font-size: clamp(1.85rem, 7.6vw, 2.4rem);
+    top: clamp(12%, 15vh, 19%);
+  }
+
+  .mascot-intro__character--scribby {
+    height: clamp(118px, 21svh, 165px);
+    margin: clamp(-90px, -10.5svh, -60px) 0 0 clamp(-44px, -5.2svh, -30px);
+  }
+
+  .mascot-intro__character--doodle {
+    height: clamp(122px, 22svh, 170px);
+    margin: clamp(-94px, -11svh, -62px) 0 0 clamp(-46px, -5.4svh, -31px);
+  }
+}

@@ -1,0 +1,75 @@
+.is-atelier-cursor-hidden,
+.is-atelier-cursor-hidden a,
+.is-atelier-cursor-hidden button,
+.is-atelier-cursor-hidden [role='button'],
+.is-atelier-cursor-hidden select,
+.is-atelier-cursor-hidden input,
+.is-atelier-cursor-hidden textarea {
+  cursor: none !important;
+}
+
+.ink-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.ink-cursor-layer.is-visible {
+  opacity: 1;
+}
+
+.ink-cursor-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ink-cursor-pencil {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ink-cursor-pencil__svg {
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(75, 47, 36, 0.22));
+  transition: transform 180ms var(--ease-editorial);
+}
+
+.ink-cursor-pencil.is-hovering .ink-cursor-pencil__svg {
+  transform: scale(1.06) rotate(-6deg);
+}
+
+.ink-cursor-ring {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 1.15px solid rgba(75, 47, 36, 0.42);
+  background-color: rgba(183, 193, 177, 0.14);
+  opacity: 0;
+  transform: scale(0.55);
+  transition:
+    opacity 180ms var(--ease-editorial),
+    transform 220ms var(--ease-editorial);
+}
+
+.ink-cursor-pencil.is-hovering .ink-cursor-ring {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ink-cursor-layer {
+    display: none !important;
+  }
+}

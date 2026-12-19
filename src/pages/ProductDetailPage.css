@@ -67,7 +67,7 @@
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-weight: 600;
   line-height: 1.1;
-  color: #49392D;
+  color: var(--color-text-primary);
 }
 
 .product-detail__price-bar {
@@ -84,7 +84,7 @@
   font-family: var(--font-sans);
   font-size: 1.4rem;
   font-weight: 600;
-  color: #49392D;
+  color: var(--color-text-primary);
 }
 
 .product-detail__pack {
@@ -135,12 +135,12 @@
 
 .product-detail__chip {
   padding: 0.36rem 0.85rem;
-  background-color: #F3E8D8;
+  background-color: var(--color-bg-primary);
   border: 1px solid rgba(73, 57, 45, 0.24);
   border-radius: 9999px;
   font-family: var(--font-sans);
   font-size: 0.82rem;
-  color: #49392D;
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 
@@ -168,7 +168,7 @@
   padding-inline: 0.35rem;
   border: 1px solid rgba(73, 57, 45, 0.26);
   border-radius: 9999px;
-  background-color: #F3E8D8;
+  background-color: var(--color-bg-primary);
 }
 
 .product-detail__qty button {
@@ -180,7 +180,7 @@
   border: 0;
   border-radius: 9999px;
   background: transparent;
-  color: #49392D;
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 
@@ -201,7 +201,7 @@
   font-family: var(--font-sans);
   font-size: 1.28rem;
   font-weight: 600;
-  color: #49392D;
+  color: var(--color-text-primary);
 }
 
 .product-detail__actions {
@@ -251,13 +251,13 @@
   justify-content: center;
   gap: 0.48rem;
   padding: 0.82rem 1.25rem;
-  background-color: #F3E8D8;
+  background-color: var(--color-bg-primary);
   border: 1px solid rgba(73, 57, 45, 0.28);
   border-radius: 9999px;
   font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 500;
-  color: #49392D;
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 

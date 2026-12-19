@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { InkTrailCursor } from '@/components/home/InkTrailCursor';
 import { Navbar } from '@/components/layout/Navbar';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { Container } from '@/components/ui/Container';
@@ -58,6 +59,8 @@ export function MainLayout() {
           </p>
         </Container>
       </footer>
+
+      <InkTrailCursor active />
     </div>
   );
 }

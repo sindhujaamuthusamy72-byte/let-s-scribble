@@ -51,7 +51,7 @@
   font-size: clamp(2.35rem, 3.8vw, 3.35rem);
   line-height: 1.05;
   letter-spacing: -0.012em;
-  color: #49392D;
+  color: var(--color-text-primary);
 }
 
 .contact-wave {
@@ -74,7 +74,7 @@
   gap: 0.95rem;
   font-family: var(--font-sans);
   font-size: 0.98rem;
-  color: #49392D;
+  color: var(--color-text-primary);
 }
 
 .contact-details__icon {
@@ -146,7 +146,7 @@
 }
 
 .contact-social__btn:hover {
-  color: #49392D;
+  color: var(--color-text-primary);
   transform: translateY(-1px);
 }
 
@@ -311,7 +311,7 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  color: #49392D;
+  color: var(--color-text-primary);
 }
 
 .contact-sent__eyebrow {

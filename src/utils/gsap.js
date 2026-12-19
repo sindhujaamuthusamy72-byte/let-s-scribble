@@ -1,7 +1,8 @@
 import gsap from 'gsap';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
 export function prefersReducedMotion() {
   if (typeof window === 'undefined' || !window.matchMedia) {
@@ -10,4 +11,4 @@ export function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export { gsap, ScrollTrigger };
+export { gsap, MotionPathPlugin, ScrollTrigger };
