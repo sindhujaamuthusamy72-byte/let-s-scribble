@@ -57,6 +57,11 @@ export function RouteMetadata() {
     );
     setMetaContent('meta[name="twitter:image"]', ['name', 'twitter:image'], metadata.image);
     setStructuredData(metadata);
+    setMetaContent(
+      'meta[name="robots"]',
+      ['name', 'robots'],
+      metadata.indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'
+    );
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (metadata.canonical) {

@@ -3,6 +3,7 @@ import {
   getCategoryMeta,
   getProductBySlugOrId,
   getProductsByCategory,
+  PRODUCTS_CATALOG,
 } from '@/data/productsCatalog';
 
 export const SITE_URL = 'https://let-s-scribble.vercel.app';
@@ -34,6 +35,33 @@ const STATIC_METADATA = {
     description:
       'Get in touch with Let’s Scribble with questions about our stationery collection and shopping experience.',
   },
+};
+
+const NON_PUBLIC_METADATA = {
+  '/cart': [
+    'Shopping Bag | Let’s Scribble',
+    'Review the stationery items in your Let’s Scribble shopping bag.',
+  ],
+  '/checkout': [
+    'Checkout | Let’s Scribble',
+    'Review your order details before continuing from the Let’s Scribble checkout preview.',
+  ],
+  '/wishlist': [
+    'Wishlist | Let’s Scribble',
+    'View the stationery items saved to your Let’s Scribble wishlist.',
+  ],
+  '/account': [
+    'My Account | Let’s Scribble',
+    'View your account details and Birthday Club information.',
+  ],
+  '/account/orders': [
+    'Order History | Let’s Scribble',
+    'Order history is not available in this preview storefront.',
+  ],
+  '/kit-builder': [
+    'Kit Builder Preview | Let’s Scribble',
+    'Explore curated stationery kits on the Why Choose Us page.',
+  ],
 };
 
 function absoluteUrl(pathname) {
@@ -105,7 +133,7 @@ export function getRouteMetadata(pathname, search = '') {
       title,
       description,
       `/products/category/${categorySlug}`,
-      true,
+      !hasBudgetFilter,
       {
         image:
           category.image ||
@@ -134,32 +162,7 @@ export function getRouteMetadata(pathname, search = '') {
     }
   }
 
-  const nonPublicPage = {
-    '/cart': [
-      'Shopping Bag | Let’s Scribble',
-      'Review the stationery items in your Let’s Scribble shopping bag.',
-    ],
-    '/checkout': [
-      'Checkout | Let’s Scribble',
-      'Review your order details before continuing from the Let’s Scribble checkout preview.',
-    ],
-    '/wishlist': [
-      'Wishlist | Let’s Scribble',
-      'View the stationery items saved to your Let’s Scribble wishlist.',
-    ],
-    '/account': [
-      'My Account | Let’s Scribble',
-      'View your account details and Birthday Club information.',
-    ],
-    '/account/orders': [
-      'Order History | Let’s Scribble',
-      'Order history is not available in this preview storefront.',
-    ],
-    '/kit-builder': [
-      'Kit Builder Preview | Let’s Scribble',
-      'Explore curated stationery kits on the Why Choose Us page.',
-    ],
-  }[normalizedPath];
+  const nonPublicPage = NON_PUBLIC_METADATA[normalizedPath];
 
   if (
     nonPublicPage ||
@@ -178,6 +181,29 @@ export function getRouteMetadata(pathname, search = '') {
     null,
     false
   );
+}
+
+export function getSeoRoutePaths() {
+  const categoryPaths = PRODUCT_CATEGORIES.map((category) => {
+    const pathname = new URL(category.to, SITE_URL).pathname;
+    const match = pathname.match(/^\/products\/category\/([^/]+)$/);
+    if (!match || !getProductsByCategory(decodePathSegment(match[1])).length) {
+      throw new Error(`Category "${category.id}" has no valid product route: ${category.to}`);
+    }
+    return pathname;
+  });
+  const productIds = PRODUCTS_CATALOG.map((product) => product.id);
+
+  if (new Set(productIds).size !== productIds.length) {
+    throw new Error('The product catalog contains duplicate product IDs.');
+  }
+
+  return [
+    ...Object.keys(STATIC_METADATA),
+    ...categoryPaths,
+    ...productIds.map((productId) => `/products/${encodeURIComponent(productId)}`),
+    ...Object.keys(NON_PUBLIC_METADATA),
+  ];
 }
 
 export function getStructuredData(metadata) {
