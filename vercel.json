@@ -1,1 +1,8 @@
-{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{
+  "rewrites": [
+    {
+      "source": "/:path((?!sitemap\\.xml$|robots\\.txt$|llms\\.txt$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
