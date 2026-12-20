@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getRouteMetadata } from '@/utils/routeMetadata';
+import { getRouteMetadata, getStructuredData } from '@/utils/routeMetadata';
 
 function setMetaContent(selector, attribute, value) {
   let element = document.head.querySelector(selector);
@@ -11,6 +11,17 @@ function setMetaContent(selector, attribute, value) {
     document.head.append(element);
   }
   element.setAttribute('content', value);
+}
+
+function setStructuredData(metadata) {
+  let script = document.head.querySelector('script#structured-data');
+  if (!script) {
+    script = document.createElement('script');
+    script.id = 'structured-data';
+    script.type = 'application/ld+json';
+    document.head.append(script);
+  }
+  script.textContent = JSON.stringify(getStructuredData(metadata)).replace(/</g, '\\u003c');
 }
 
 export function RouteMetadata() {
@@ -45,6 +56,7 @@ export function RouteMetadata() {
       metadata.description
     );
     setMetaContent('meta[name="twitter:image"]', ['name', 'twitter:image'], metadata.image);
+    setStructuredData(metadata);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (metadata.canonical) {

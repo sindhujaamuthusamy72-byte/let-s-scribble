@@ -61,6 +61,7 @@ function pageMetadata(title, description, canonicalPath, indexable = true, optio
     image: absoluteUrl(options.image || DEFAULT_IMAGE),
     imageAlt: options.imageAlt || title,
     openGraphType: options.openGraphType || 'website',
+    product: options.product || null,
   };
 }
 
@@ -127,6 +128,7 @@ export function getRouteMetadata(pathname, search = '') {
           image: product.image,
           imageAlt: product.name,
           openGraphType: 'product',
+          product,
         }
       );
     }
@@ -176,4 +178,57 @@ export function getRouteMetadata(pathname, search = '') {
     null,
     false
   );
+}
+
+export function getStructuredData(metadata) {
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: "Let's Scribble",
+      url: `${SITE_URL}/`,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: "Let's Scribble",
+      url: `${SITE_URL}/`,
+      description: STATIC_METADATA['/'].description,
+      inLanguage: 'en-IN',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ];
+
+  if (metadata.product && metadata.canonical) {
+    const { product } = metadata;
+    graph.push({
+      '@type': 'Product',
+      '@id': `${metadata.canonical}#product`,
+      name: product.name,
+      description: product.description,
+      sku: product.id,
+      category: product.categoryLabel,
+      image: metadata.image,
+      brand: {
+        '@type': 'Brand',
+        name: product.brand,
+      },
+      offers: {
+        '@type': 'Offer',
+        url: metadata.canonical,
+        priceCurrency: 'INR',
+        price: product.price,
+        availability:
+          product.stock > 0
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/OutOfStock',
+        itemCondition: 'https://schema.org/NewCondition',
+      },
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
 }
