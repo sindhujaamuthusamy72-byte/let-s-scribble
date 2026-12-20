@@ -6,6 +6,7 @@
   "description": "Let's Scribble — Contemporary editorial stationery e-commerce storefront",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/generate-sitemap.js",
     "build": "vite build",
     "preview": "vite preview"
   },
