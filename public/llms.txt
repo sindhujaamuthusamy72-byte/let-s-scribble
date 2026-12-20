@@ -1,0 +1,55 @@
+# Let's Scribble
+
+> A stationery storefront for students, artists, and everyday desk creativity.
+
+Let's Scribble offers stationery products, category browsing, curated kits, and a
+client-side shopping experience. The checkout page indicates that live payment
+gateway integration is pending; this site does not represent live payments or
+Supabase authentication as operational.
+
+## Public pages
+
+- [Home](https://let-s-scribble.vercel.app/)
+- [About Let's Scribble](https://let-s-scribble.vercel.app/about)
+- [Products](https://let-s-scribble.vercel.app/products)
+- [Why Choose Us](https://let-s-scribble.vercel.app/why-choose-us)
+- [Contact](https://let-s-scribble.vercel.app/contact)
+
+## Product categories
+
+- [All stationery](https://let-s-scribble.vercel.app/products/category/all)
+- [Pens](https://let-s-scribble.vercel.app/products/category/pens)
+- [Notebooks](https://let-s-scribble.vercel.app/products/category/notebooks)
+- [Pencils](https://let-s-scribble.vercel.app/products/category/pencils)
+- [Highlighters](https://let-s-scribble.vercel.app/products/category/highlighters)
+- [Planners](https://let-s-scribble.vercel.app/products/category/planners)
+- [Journals](https://let-s-scribble.vercel.app/products/category/journals)
+- [Erasers](https://let-s-scribble.vercel.app/products/category/erasers)
+- [Memo pads](https://let-s-scribble.vercel.app/products/category/memo-pads)
+- [Geometry sets](https://let-s-scribble.vercel.app/products/category/geometry-sets)
+- [Art supplies](https://let-s-scribble.vercel.app/products/category/art-supplies)
+- [Pencil cases](https://let-s-scribble.vercel.app/products/category/pencil-cases)
+
+## Student bundles
+
+The Why Choose Us page features curated stationery kits for kids, teenagers, and
+college students, with a target budget of ₹200. Kit contents can be adjusted
+using products from the catalog.
+
+- [Explore curated kits](https://let-s-scribble.vercel.app/why-choose-us#build-your-kit)
+
+## Birthday rewards
+
+The Birthday Club describes a birthday-month discount based on the registered
+birth month, plus a complimentary keepsake gift on the actual birthday. Rewards
+are part of the site's current preview shopping experience.
+
+- [Birthday Club details](https://let-s-scribble.vercel.app/why-choose-us#wcu-birthday-heading)
+
+## Budget-friendly collections
+
+The product catalog supports maximum-price filters on the all-stationery page.
+
+- [Stationery under ₹99](https://let-s-scribble.vercel.app/products/category/all?maxPrice=99)
+- [Stationery under ₹199](https://let-s-scribble.vercel.app/products/category/all?maxPrice=199)
+- [Stationery under ₹499](https://let-s-scribble.vercel.app/products/category/all?maxPrice=499)
