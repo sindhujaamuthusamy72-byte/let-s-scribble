@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { InkTrailCursor } from '@/components/home/InkTrailCursor';
 import { Navbar } from '@/components/layout/Navbar';
+import { RouteMetadata } from '@/components/layout/RouteMetadata';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { Container } from '@/components/ui/Container';
 import { ScrollTrigger } from '@/utils/gsap';
@@ -36,6 +37,8 @@ export function MainLayout() {
 
   return (
     <div className="site-shell">
+      <RouteMetadata />
+
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
