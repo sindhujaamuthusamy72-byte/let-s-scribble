@@ -1,3 +1,4 @@
+import { PRODUCT_CATEGORIES } from '@/data/productCategories';
 import {
   getCategoryMeta,
   getProductBySlugOrId,
@@ -5,6 +6,7 @@ import {
 } from '@/data/productsCatalog';
 
 export const SITE_URL = 'https://let-s-scribble.vercel.app';
+const DEFAULT_IMAGE = '/images/why-choose-us/kit-campus.jpg';
 
 const STATIC_METADATA = {
   '/': {
@@ -50,12 +52,15 @@ function normalizePathname(pathname) {
   return pathname.replace(/\/+$/, '') || '/';
 }
 
-function pageMetadata(title, description, canonicalPath, indexable = true) {
+function pageMetadata(title, description, canonicalPath, indexable = true, options = {}) {
   return {
     title,
     description,
     canonical: canonicalPath ? absoluteUrl(canonicalPath) : null,
     indexable,
+    image: absoluteUrl(options.image || DEFAULT_IMAGE),
+    imageAlt: options.imageAlt || title,
+    openGraphType: options.openGraphType || 'website',
   };
 }
 
@@ -98,7 +103,14 @@ export function getRouteMetadata(pathname, search = '') {
     return pageMetadata(
       title,
       description,
-      `/products/category/${categorySlug}`
+      `/products/category/${categorySlug}`,
+      true,
+      {
+        image:
+          category.image ||
+          PRODUCT_CATEGORIES.find((entry) => entry.id === 'all-stationery')?.image,
+        imageAlt: `${category.label} stationery collection`,
+      }
     );
   }
 
@@ -109,7 +121,13 @@ export function getRouteMetadata(pathname, search = '') {
       return pageMetadata(
         `${product.name} | Let’s Scribble`,
         product.description,
-        `/products/${product.id}`
+        `/products/${product.id}`,
+        true,
+        {
+          image: product.image,
+          imageAlt: product.name,
+          openGraphType: 'product',
+        }
       );
     }
   }

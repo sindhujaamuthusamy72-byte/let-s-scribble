@@ -20,6 +20,31 @@ export function RouteMetadata() {
     const metadata = getRouteMetadata(pathname, search);
     document.title = metadata.title;
     setMetaContent('meta[name="description"]', ['name', 'description'], metadata.description);
+    setMetaContent('meta[property="og:type"]', ['property', 'og:type'], metadata.openGraphType);
+    setMetaContent('meta[property="og:title"]', ['property', 'og:title'], metadata.title);
+    setMetaContent(
+      'meta[property="og:description"]',
+      ['property', 'og:description'],
+      metadata.description
+    );
+    setMetaContent(
+      'meta[property="og:url"]',
+      ['property', 'og:url'],
+      metadata.canonical || 'https://let-s-scribble.vercel.app/'
+    );
+    setMetaContent('meta[property="og:image"]', ['property', 'og:image'], metadata.image);
+    setMetaContent(
+      'meta[property="og:image:alt"]',
+      ['property', 'og:image:alt'],
+      metadata.imageAlt
+    );
+    setMetaContent('meta[name="twitter:title"]', ['name', 'twitter:title'], metadata.title);
+    setMetaContent(
+      'meta[name="twitter:description"]',
+      ['name', 'twitter:description'],
+      metadata.description
+    );
+    setMetaContent('meta[name="twitter:image"]', ['name', 'twitter:image'], metadata.image);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (metadata.canonical) {
